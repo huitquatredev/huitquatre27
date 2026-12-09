@@ -4,6 +4,7 @@
 //   dimensions : query | page | country | device, combinables avec une virgule (défaut : query)
 //   jours      : période analysée (défaut : 90)
 //   sites      : liste les propriétés accessibles (diagnostic 403)
+//   inspect <url|chemin> : état d'indexation d'une URL
 // Env : GSC_SITE (ex. https://www.huitquatre.fr/ ou sc-domain:huitquatre.fr)
 //       GSC_CREDENTIALS (chemin du JSON du service account)
 // Sortie : gsc-<dimensions>-<jours>j.csv à la racine.
@@ -95,6 +96,57 @@ async function listSites(token, clientEmail) {
   console.log(`\nGSC_SITE=… à utiliser pour l'une de ces propriétés.`);
 }
 
+// Sitemaps soumis et dernier passage de Google.
+async function listSitemaps(site, token) {
+  const res = await fetch(
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps`,
+    { headers: { authorization: `Bearer ${token}` } }
+  );
+  const body = await res.json();
+  if (!res.ok) throw new Error(`API ${res.status} : ${body.error?.message ?? res.statusText}.`);
+
+  const sitemaps = body.sitemap ?? [];
+  if (sitemaps.length === 0) {
+    console.log("Aucun sitemap soumis pour cette propriété.");
+    return;
+  }
+  for (const sitemap of sitemaps) {
+    console.log(`${sitemap.path}`);
+    console.log(`  dernier téléchargement : ${sitemap.lastDownloaded ?? "jamais"}`);
+    console.log(`  erreurs : ${sitemap.errors ?? 0} · avertissements : ${sitemap.warnings ?? 0} · URLs : ${sitemap.contents?.find((c) => c.type === "web")?.submitted ?? "?"}`);
+  }
+}
+
+// État d'indexation d'une URL (API URL Inspection, même scope readonly).
+async function inspectUrl(site, token, target) {
+  const res = await fetch(
+    "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+    {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify({ inspectionUrl: target, siteUrl: site, languageCode: "fr" }),
+    }
+  );
+  const body = await res.json();
+  if (!res.ok) throw new Error(`API ${res.status} : ${body.error?.message ?? res.statusText}.`);
+
+  const result = body.inspectionResult?.indexStatusResult ?? {};
+  const lines = [
+    ["URL", target],
+    ["Verdict", result.verdict],
+    ["Couverture", result.coverageState],
+    ["Indexation", result.indexingState],
+    ["Robots.txt", result.robotsTxtState],
+    ["Récupération", result.pageFetchState],
+    ["Dernier crawl", result.lastCrawlTime],
+    ["Canonical Google", result.googleCanonical],
+    ["Canonical déclaré", result.userCanonical],
+    ["Crawlé comme", result.crawledAs],
+    ["Sitemap(s)", (result.sitemap ?? []).join(", ")],
+  ];
+  for (const [label, value] of lines) if (value) console.log(`${label} : ${value}`);
+}
+
 const csvCell = (value) => {
   const text = String(value);
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
@@ -132,14 +184,22 @@ async function main() {
   const token = await accessToken(creds);
   if (rawCommand === "sites") return listSites(token, creds.client_email);
 
+  const site = process.env.GSC_SITE ?? "https://www.huitquatre.fr/";
+  if (rawCommand === "sitemaps") return listSitemaps(site, token);
+  if (rawCommand === "inspect") {
+    if (!rawDays) throw new Error("Usage : npm run gsc -- inspect /chemin-ou-url");
+    const base = site.startsWith("http") ? site : "https://www.huitquatre.fr/";
+    const target = rawDays.startsWith("http") ? rawDays : new URL(rawDays, base).href;
+    return inspectUrl(site, token, target);
+  }
+
   const dimensions = rawCommand.split(",");
   const days = Number(rawDays);
   if (!dimensions.every((dimension) => DIMENSIONS.includes(dimension))) {
-    throw new Error(`Commande inconnue « ${rawCommand} ». Choix : ${DIMENSIONS.join(", ")}, sites`);
+    throw new Error(`Commande inconnue « ${rawCommand} ». Choix : ${DIMENSIONS.join(", ")}, sites, sitemaps, inspect`);
   }
   if (!Number.isInteger(days) || days < 1) throw new Error(`Jours invalide « ${rawDays} ».`);
 
-  const site = process.env.GSC_SITE ?? "https://www.huitquatre.fr/";
   const rows = await searchAnalytics(site, token, dimensions, days);
   const out = `gsc-${dimensions.join("-")}-${days}j.csv`;
   writeFileSync(out, toCsv(rows, dimensions));
