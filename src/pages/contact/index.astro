@@ -166,6 +166,8 @@ import Footer from "../../components/Footer/Footer.astro";
 </style>
 
 <script>
+  import { track } from "@vercel/analytics";
+
   // Envoi via la fonction serverless /api/contact (Vercel) + Resend.
   // Clé et destinataire dans les variables d'environnement Vercel :
   // RESEND_API_KEY (resend.com/api-keys) et CONTACT_TO_EMAIL.
@@ -406,7 +408,8 @@ import Footer from "../../components/Footer/Footer.astro";
           });
           const data = await res.json().catch(() => ({} as { error?: string }));
           if (!res.ok) throw new Error(data.error || "Envoi refusé, réessayez.");
-          row("bot", "<strong>Bien reçu ! 🎉</strong> Je vous réponds sous 24 h ouvrées. À très vite.");
+          row("bot", "<strong>Bien reçu ! 🎉</strong> Je vous réponds sous 24 h ouvrées. À très vite.");
+          track("contact_submit", { project: state.project, total: t });
         } catch (err) {
           row("bot", `<strong>Oups.</strong> ${(err as Error).message} Vous pouvez aussi me décrire votre projet par email le temps que ça remarche.`);
           btn.disabled = false;
