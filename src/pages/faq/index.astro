@@ -10,14 +10,16 @@ import { generalFaq, prixFaq } from "../../data/faq";
   title="FAQ — questions fréquentes | huitquatre"
   description="Toutes les réponses : propriété du site, frais, autonomie, délais, prix. Sans jargon, sans langue de bois."
 >
-  <FAQ items={generalFaq} />
-  <FAQ
-    items={prixFaq}
-    eyebrow="Tarifs"
-    titleA="Questions"
-    titleB="prix."
-    sectionId="faq-prix"
-  />
+  <main>
+    <FAQ items={generalFaq} headingLevel={1} titleA="Questions" titleB="fréquentes." />
+    <FAQ
+      items={prixFaq}
+      eyebrow="Tarifs"
+      titleA="Questions"
+      titleB="prix."
+      sectionId="faq-prix"
+    />
+  </main>
   <FinalCTA />
   <Footer />
 </Layout>

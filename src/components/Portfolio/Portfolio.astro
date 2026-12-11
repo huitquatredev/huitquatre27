@@ -10,9 +10,11 @@ interface Props {
   items?: PortfolioItem[]
   more?: boolean
   intro?: string
+  headingLevel?: 1 | 2
 }
 
-const { items = portfolio, more = false, intro } = Astro.props
+const { items = portfolio, more = false, intro, headingLevel = 2 } = Astro.props
+const Heading = headingLevel === 1 ? "h1" : "h2"
 // Portfolio — Case-study list with cursor-following video preview (Osmo-style)
 // Une fiche n'existe que si le slug est présent dans `realisations`.
 // Sinon la ligne est rendue non cliquable → jamais de lien mort, jamais de 404.
@@ -24,11 +26,11 @@ const slugsWithCase = new Set(realisations.map((r) => r.slug))
     <p class="portfolio__eyebrow">
       Plantés il y a des années, encore bien frais
     </p>
-    <h2 class="portfolio__title">
+    <Heading class="portfolio__title">
       Des sites qui tiennent <span class="portfolio__title-highlight"
         >sans arroser</span
       >
-    </h2>
+    </Heading>
     {intro && <p class="portfolio__intro">{intro}</p>}
   </div>
 

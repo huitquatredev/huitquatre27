@@ -14,14 +14,16 @@ import Footer from "../components/Footer/Footer.astro"
 ---
 
 <Layout>
-  <Hero />
-  <Manifesto />
-  <Portfolio items={portfolio.filter((p) => featuredSlugs.includes(p.slug))} more />
-  <Eco />
-  <Prompts />
-  <Offer />
-  <FAQ items={generalFaq.slice(0, 4)} more="/faq" />
-  <FinalCTA />
+  <main>
+    <Hero />
+    <Manifesto />
+    <Portfolio items={portfolio.filter((p) => featuredSlugs.includes(p.slug))} more />
+    <Eco />
+    <Prompts />
+    <Offer />
+    <FAQ items={generalFaq.slice(0, 4)} more="/faq" />
+    <FinalCTA />
+  </main>
   <Footer />
 </Layout>
 
