@@ -12,11 +12,11 @@ const url = (path: string) => new URL(path, site).href;
 const faq: FaqItem[] = [
   {
     q: "Combien de temps pour créer un site internet ?",
-    a: "Cela dépend de la solution : quelques jours avec un site builder, 4 à 8 semaines avec WordPress, 30 jours chez nous. Dans tous les cas, le contenu est le facteur limitant — pas le code.",
+    a: "Cela dépend de la solution : quelques jours avec un site builder, 4 à 8 semaines avec WordPress, 1 jour (Le Jour J) ou 30 jours (Le Complet) chez nous. Dans tous les cas, le contenu est le facteur limitant — pas le code.",
   },
   {
     q: "Combien coûte un site internet ?",
-    a: "De 0 € (votre temps) à plusieurs milliers d'euros. Un site vitrine WordPress correct coûte 1 500 à 3 000 €, plus 400 à 900 €/an d'entretien. Notre offre est à <strong>1 990 € une fois</strong>, hébergement et maintenance inclus. Le détail est sur la page <a href=\"/devis-site-internet\">devis</a>.",
+    a: "De 0 € (votre temps) à plusieurs milliers d'euros. Un site vitrine WordPress correct coûte 1 500 à 3 000 €, plus 400 à 900 €/an d'entretien. Notre offre va de <strong>690 €</strong> (Le Jour J, en une journée) à <strong>1 990 € une fois</strong> (Le Complet, 30 jours, hébergement et maintenance inclus). Le détail est sur la page <a href=\"/devis-site-internet\">devis</a>.",
   },
   {
     q: "Peut-on créer un site soi-même sans coder ?",
@@ -149,8 +149,8 @@ const toc = [
             </tr>
             <tr>
               <th scope="row">Agence sur-mesure</th>
-              <td data-label="Prix">à partir de 1 990 €<br /><span>une fois</span></td>
-              <td data-label="Délai">30 jours</td>
+              <td data-label="Prix">dès 690 €<br /><span>une fois</span></td>
+              <td data-label="Délai">1 jour ou 30 jours</td>
               <td data-label="Contrepartie">Délégué et cadré, mais il faut choisir la bonne agence.</td>
             </tr>
           </tbody>
@@ -163,7 +163,7 @@ const toc = [
       </p>
       <p class="guide__prose">
         Si vous débutez et que le budget est nul, un builder fera le travail. Ce guide n'a pas
-        vocation à vous vendre un site à 1 990 €.
+        vocation à vous vendre un site à 690 € ou 1 990 €.
       </p>
     </section>
 
@@ -189,7 +189,11 @@ const toc = [
       <p class="guide__prose">
         Ce n'est pas un argument contre WordPress : c'est le prix de l'entretien. Un site
         statique n'a rien à mettre à jour, donc rien à payer après. Le détail du calcul est sur
-        <a href="/complet">la page offre</a>.
+        <a href="/complet">la page Le Complet</a>.
+      </p>
+      <p class="guide__prose">
+        Les chiffres huitquatre sont ceux du Complet ; Le Jour J, l'atelier d'une journée,
+        démarre à 690 €.
       </p>
     </section>
 
@@ -257,12 +261,14 @@ const toc = [
     <section class="guide__section" id="faire-soi-meme">
       <h2 class="guide__heading">Et si vous ne voulez pas le faire vous-même</h2>
       <p class="guide__prose">
-        C'est notre métier : rebranding, design, développement, SEO technique, formation. Un
-        prix fixe, 30 jours, hébergement et maintenance inclus. Si votre projet rentre dans le
-        cadre, le devis tient sur une page. S'il n'y rentre pas, on le dit avant de commencer.
+        C'est notre métier : rebranding, design, développement, SEO technique, formation. Deux
+        formats : Le Jour J en une journée (690 €) ou Le Complet en 30 jours (1 990 €,
+        hébergement et maintenance inclus). Si votre projet rentre dans le cadre, le devis
+        tient sur une page. S'il n'y rentre pas, on le dit avant de commencer.
       </p>
       <div class="guide__actions">
-        <Button href="/complet">Voir l'offre</Button>
+        <Button href="/complet">Voir Le Complet</Button>
+        <Button href="/jour-j" variant="ghost">Voir Le Jour J →</Button>
         <Button href="/devis-site-internet" variant="ghost">Le détail du devis →</Button>
       </div>
     </section>

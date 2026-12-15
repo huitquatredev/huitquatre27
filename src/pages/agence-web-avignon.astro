@@ -4,7 +4,7 @@ import Button from "../components/Button/Button.astro";
 import FAQ from "../components/FAQ/FAQ.astro";
 import FinalCTA from "../components/CTA/FinalCTA.astro";
 import Footer from "../components/Footer/Footer.astro";
-import { offer } from "../data/offre";
+import { offer, jourJ } from "../data/offre";
 import type { FaqItem } from "../data/faq";
 
 const site = Astro.site ?? new URL("https://www.huitquatre.fr");
@@ -13,7 +13,7 @@ const url = (path: string) => new URL(path, site).href;
 const localFaq: FaqItem[] = [
   {
     q: "Combien coûte un site internet à Avignon ?",
-    a: "Le même prix qu'ailleurs : <strong>1 990 € une fois</strong> — ou 4 × 497,50 € sans frais. Rebranding, design, développement, formation, hébergement et maintenance inclus. Seul le nom de domaine reste à votre charge (~15 €/an). Le détail est sur la page <a href=\"/devis-site-internet\">devis</a>.",
+    a: `Deux formats : <strong>Le Jour J à ${jourJ.price}</strong> (une journée, sur vos comptes) ou <strong>Le Complet à ${offer.price}</strong> (30 jours, ou ${offer.installments}). Le Complet inclut rebranding, design, développement, formation, hébergement et maintenance. Seul le nom de domaine reste à votre charge (~15 €/an). Le détail est sur la page <a href="/devis-site-internet">devis</a>.`,
   },
   {
     q: "Faut-il se déplacer pour travailler ensemble ?",
@@ -29,7 +29,7 @@ const localFaq: FaqItem[] = [
   },
   {
     q: "Combien de temps pour être en ligne ?",
-    a: "<strong>30 jours</strong> à partir de la mise en route. Il faut compter 7 jours pour vos contenus et 48 h pour vos retours à chaque étape : ce sont les deux seuls points où le calendrier dépend de vous.",
+    a: "<strong>Le Jour J : une journée</strong>, de 9 h à 18 h. <strong>Le Complet : 30 jours</strong> à partir de la mise en route, avec 7 jours pour vos contenus et 48 h pour vos retours à chaque étape.",
   },
 ];
 
@@ -45,11 +45,26 @@ const service = {
   ],
   url: url("/agence-web-avignon"),
   offers: {
-    "@type": "Offer",
-    price: "1990",
-    priceCurrency: "EUR",
-    availability: "https://schema.org/InStock",
-    url: url("/complet"),
+    "@type": "OfferCatalog",
+    name: "Tarifs huitquatre à Avignon",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Le Jour J — site en ligne en une journée",
+        price: "690",
+        priceCurrency: "EUR",
+        availability: "https://schema.org/InStock",
+        url: url("/jour-j"),
+      },
+      {
+        "@type": "Offer",
+        name: "Le Complet — site complet en 30 jours",
+        price: "1990",
+        priceCurrency: "EUR",
+        availability: "https://schema.org/InStock",
+        url: url("/complet"),
+      },
+    ],
   },
 };
 
@@ -64,8 +79,8 @@ const breadcrumb = {
 ---
 
 <Layout
-  title="Agence web à Avignon — site à 1 990 € | huitquatre"
-  description="Agence web à Avignon et dans le Vaucluse : sites sur-mesure, performants et écologiques, livrés en 30 jours. 1 990 € une fois, hébergement et maintenance inclus."
+  title="Agence web à Avignon — sites dès 690 € | huitquatre"
+  description="Agence web à Avignon et dans le Vaucluse : Le Jour J en une journée (690 €) ou Le Complet en 30 jours (1 990 €), sans frais récurrents."
 >
   <script type="application/ld+json" set:html={JSON.stringify(service)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
@@ -75,8 +90,8 @@ const breadcrumb = {
       <p class="av__eyebrow">Avignon · Vaucluse</p>
       <h1 class="av__title">Agence web<br /><span class="av__accent">à Avignon.</span></h1>
       <p class="av__subtitle">
-        Un site sur-mesure, performant et écologique, livré en 30 jours. Un seul prix,
-        hébergement et maintenance inclus. L'agence est à Piolenc, à 25 km.
+        Deux formats : Le Jour J en une journée (690 €) ou Le Complet en 30 jours (1 990 €,
+        hébergement et maintenance inclus). L'agence est à Piolenc, à 25 km.
       </p>
       <div class="av__actions">
         <Button href="/contact" size="large">Démarrer mon projet</Button>
@@ -84,8 +99,8 @@ const breadcrumb = {
       </div>
 
       <dl class="av__facts">
-        <div><dt>Prix</dt><dd>{offer.price}, une fois</dd></div>
-        <div><dt>Délai</dt><dd>30 jours</dd></div>
+        <div><dt>Prix</dt><dd>Dès {jourJ.price}</dd></div>
+        <div><dt>Délai</dt><dd>1 jour ou 30 jours</dd></div>
         <div><dt>Agence</dt><dd>Piolenc, à 25 km</dd></div>
       </dl>
     </header>
@@ -116,14 +131,14 @@ const breadcrumb = {
       <h2 class="av__heading">Le prix, sans devis surprise</h2>
       <div class="av__price">
         <div>
-          <p class="av__price-value">{offer.price}</p>
-          <p class="av__price-note">une fois — ou {offer.installments}</p>
+          <p class="av__price-value">Dès {jourJ.price}</p>
+          <p class="av__price-note">Le Jour J en une journée — ou {offer.price} pour Le Complet en 30 jours.</p>
           <Button href="/devis-site-internet" theme="secondary">Voir le devis détaillé</Button>
         </div>
         <ul>
-          <li>Rebranding, design, développement</li>
-          <li>Hébergement et maintenance inclus, sans limite de durée</li>
-          <li>Formation 1:1 et guide écrit pour votre site</li>
+          <li>Le Jour J : {jourJ.price}, atelier d'une journée, sur vos comptes</li>
+          <li>Le Complet : {offer.price}, rebranding, hébergement, maintenance et support 1 an inclus</li>
+          <li>CMS Storyblok, SEO technique et zéro abonnement dans les deux cas</li>
           <li>Nom de domaine (~15 €/an) à votre charge</li>
         </ul>
       </div>
