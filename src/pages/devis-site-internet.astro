@@ -17,7 +17,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Quelle offre choisir ?",
-    a: "<strong>Le Jour J</strong> si vous avez vos contenus et voulez un site en ligne tout de suite : 690 €, une journée. <strong>Le Complet</strong> si vous voulez rebranding, design sur-mesure, textes, e-commerce, multilingue, hébergement et support : 1 990 €, 30 jours, tout inclus.",
+    a: "<strong>Le Jour J</strong> si vous avez vos contenus et voulez un site en ligne tout de suite : 690 €, une journée. <strong>Le Complet</strong> si vous voulez rebranding, design sur-mesure, textes, e-commerce, multilingue et support humain 1 an : 1 990 €, 30 jours, tout inclus.",
   },
   {
     q: "Puis-je payer en plusieurs fois ?",
@@ -25,7 +25,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Y a-t-il des frais récurrents ou cachés ?",
-    a: "Non. Seul le <strong>nom de domaine</strong> (~15 €/an) reste à votre charge. Le Complet inclut hébergement, maintenance et support humain 1 an. Le Jour J tourne sur vos comptes avec les plans gratuits. Si vous ajoutez un e-commerce ou un bouton de paiement au Complet, seuls les frais Stripe s'ajoutent (1,5 % + 0,25 € par transaction). L'assistance ponctuelle du Jour J est à 90 € / 30 min, sans abonnement.",
+    a: "Non. Seul le <strong>nom de domaine</strong> (~15 €/an) reste à votre charge. Les deux offres tournent sur vos comptes avec les plans gratuits : pas de frais d'hébergement ni de maintenance. Le Complet ajoute 1 an de support humain. Si vous ajoutez un e-commerce ou un bouton de paiement au Complet, seuls les frais Stripe s'ajoutent (1,5 % + 0,25 € par transaction). L'assistance ponctuelle du Jour J est à 90 € / 30 min, sans abonnement.",
   },
   {
     q: "Et si mon projet ne rentre dans aucune des deux offres ?",
@@ -65,7 +65,7 @@ const service = {
         priceCurrency: "EUR",
         url: url("/complet"),
         description:
-          "Le site complet en 30 jours : rebranding, design sur-mesure, textes, e-commerce, hébergement, maintenance et support 1 an.",
+          "Le site complet en 30 jours : rebranding, design sur-mesure, textes, e-commerce et support humain 1 an.",
       },
     ],
   },
@@ -97,8 +97,8 @@ const breadcrumb = {
         Le Complet à {offer.price} pour un projet en 30 jours : deux formats, deux périmètres clairs.
       </p>
       <div class="devis__actions">
-        <Button href="/jour-j#reserver" size="large">Réserver une date</Button>
-        <Button href="/complet#projet" variant="ghost">Démarrer Le Complet →</Button>
+        <Button href="/jour-j#reserver" size="large">Réserver le Jour J</Button>
+        <Button href="/complet#projet" theme="secondary" size="large">Démarrer Le Complet</Button>
       </div>
 
       <dl class="devis__facts">
@@ -120,11 +120,11 @@ const breadcrumb = {
           <ul class="devis__offer-list">
             <li>Site en ligne en une journée</li>
             <li>Toutes vos pages, dans la limite de la journée</li>
-            <li>Design huitquatre, CMS Storyblok + guide</li>
+            <li>Design sur mesure, CMS Storyblok + guide</li>
             <li>Migration et redirections 301</li>
             <li>Sur vos comptes, zéro abonnement</li>
           </ul>
-          <Button href="/jour-j#reserver">Réserver une date</Button>
+          <Button href="/jour-j#reserver">Réserver le Jour J</Button>
         </article>
 
         <article class="devis__offer">
@@ -138,7 +138,7 @@ const breadcrumb = {
             <li>Textes et SEO éditorial inclus</li>
             <li>Tout inclus : e-commerce, multilingue, réservation, fonctionnalité métier</li>
             <li>Pages illimitées, CMS + formation 1:1</li>
-            <li>Hébergement, maintenance et support humain 1 an</li>
+            <li>Support humain 1 an</li>
           </ul>
           <Button href="/complet#projet">Démarrer mon projet</Button>
         </article>
@@ -163,11 +163,11 @@ const breadcrumb = {
               <td>{offer.price} une fois, ou {offer.installments}</td>
             </tr>
             <tr><th scope="row">Délai</th><td>1 journée</td><td>30 jours</td></tr>
-            <tr><th scope="row">Design</th><td>Socle huitquatre</td><td>Rebranding et design sur-mesure, 3 allers-retours</td></tr>
+            <tr><th scope="row">Design</th><td>Design sur-mesure, dans la limite de ce que permet la journée de travail</td><td>Rebranding et design sur-mesure, 3 allers-retours</td></tr>
             <tr><th scope="row">Contenus</th><td>Vous fournissez ; textes manquants en lorem ipsum</td><td>Textes et SEO éditorial inclus</td></tr>
             <tr><th scope="row">Pages</th><td>Ce qui rentre dans la journée</td><td>Illimitées</td></tr>
-            <tr><th scope="row">E-commerce, multilingue, réservation</th><td>Non — hors d'une journée</td><td>Inclus, sans supplément</td></tr>
-            <tr><th scope="row">Hébergement et maintenance</th><td>Sur vos comptes, plans gratuits</td><td>Inclus, sans limite de durée</td></tr>
+            <tr><th scope="row">E-commerce, multilingue, réservation</th><td>Non.</td><td>Inclus, sans supplément</td></tr>
+            <tr><th scope="row">Hébergement et maintenance</th><td>Sur vos comptes, plans gratuits</td><td>Sur vos comptes, plans gratuits</td></tr>
             <tr><th scope="row">Support</th><td>Aucun inclus — assistance 90 € / 30 min</td><td>Support humain 1 an</td></tr>
             <tr><th scope="row">Frais annexes</th><td>Domaine ~15 €/an</td><td>Domaine ~15 €/an ; frais Stripe si e-commerce ou bouton de paiement</td></tr>
           </tbody>
@@ -226,7 +226,7 @@ const breadcrumb = {
               <td class="devis__price">90 € / 30 min</td>
             </tr>
             <tr>
-              <th scope="row">Hébergement et maintenance<span class="devis__note">Le Jour J : plans gratuits sur vos comptes. Le Complet : inclus, sans limite.</span></th>
+              <th scope="row">Hébergement et maintenance<span class="devis__note">Plans gratuits sur vos comptes</span></th>
               <td class="devis__price">0 €</td>
             </tr>
           </tbody>
@@ -270,7 +270,7 @@ const breadcrumb = {
   </main>
 
   <FAQ items={faq} eyebrow="Devis" titleA="Avant de" titleB="signer." sectionId="faq-devis" />
-  <FinalCTA />
+  <FinalCTA ctaLabel="Réserver le Jour J" />
   <Footer />
 </Layout>
 
@@ -301,9 +301,15 @@ const breadcrumb = {
   .devis__lead + .devis__lead { margin-top: var(--space-sm); }
   .devis__lead a { color: var(--color-accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
-  .devis__offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); margin-top: var(--space-md); }
+  .devis__offers {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+    row-gap: var(--space-sm); column-gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
   .devis__offer {
-    display: flex; flex-direction: column; gap: var(--space-sm);
+    grid-row: span 7;
+    display: grid; grid-template-rows: subgrid;
     padding: var(--space-lg); border-radius: 16px;
     background: var(--surface); border: 1px solid var(--line);
   }
@@ -324,11 +330,11 @@ const breadcrumb = {
   .devis__offer-note { font-size: var(--text-sm); color: var(--color-neutral); }
   .devis__offer-list {
     list-style: none; display: flex; flex-direction: column; gap: var(--space-sm);
-    margin: var(--space-sm) 0 var(--space-md); flex: 1;
+    margin: 0;
   }
   .devis__offer-list li { position: relative; padding-left: 1.5em; font-size: var(--text-sm); color: var(--color-neutral); }
   .devis__offer-list li::before { content: "—"; position: absolute; left: 0; color: var(--color-accent-ink); }
-  .devis__offer :global(.btn) { margin-top: auto; align-self: flex-start; }
+  .devis__offer :global(.btn) { justify-self: start; align-self: flex-start; }
 
   .devis__table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: var(--space-md); }
   .devis__table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
@@ -384,7 +390,8 @@ const breadcrumb = {
   @media (max-width: 768px) {
     .devis__title { font-size: var(--text-2xl); }
     .devis__facts { grid-template-columns: 1fr; gap: var(--space-sm); }
-    .devis__offers { grid-template-columns: 1fr; }
+    .devis__offers { grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--space-lg); }
+    .devis__offer { grid-row: auto; display: flex; flex-direction: column; gap: var(--space-sm); }
     .devis__grid,
     .devis__grid--2 { grid-template-columns: 1fr; }
     .devis__steps { grid-template-columns: 1fr; }
