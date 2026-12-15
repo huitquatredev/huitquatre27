@@ -3,13 +3,17 @@ export interface OfferIncluded {
   desc: string
 }
 
-export interface OfferOption {
+export interface OfferTier {
   name: string
-  desc: string
+  href: string
+  pitch: string
   price: string
+  note: string
+  cta: string
+  highlights: string[]
 }
 
-// Source unique : prix et contenus partagés entre la homepage et la page /offre
+// Source unique : prix et contenus partagés entre la homepage et les pages /jour-j et /complet
 export const offer = {
   price: "1 990 €",
   installments: "4 × 497,50 € sans frais",
@@ -49,33 +53,62 @@ export const offer = {
     {
       title: "Support humain",
       desc: "1 an, par email ou téléphone. Nous avons confiance, nos sites fonctionnent bien."
+    },
+    {
+      title: "Textes et SEO éditorial",
+      desc: "Création ou reprise des textes, cadrage éditorial et optimisation SEO. Le contenu fait partie du projet."
+    },
+    {
+      title: "E-commerce et paiement",
+      desc: "Bouton de paiement ou e-commerce complet : panier, stock, livraison, relances. Sans supplément."
+    },
+    {
+      title: "Multilingue",
+      desc: "Votre site dans une autre langue, sans surcoût."
+    },
+    {
+      title: "Réservation en ligne",
+      desc: "Planning, créneaux, rappels automatiques."
+    },
+    {
+      title: "Fonctionnalité métier",
+      desc: "Un besoin spécifique ? On l'intègre dans le projet."
     }
-  ] as OfferIncluded[],
-  options: [
-    {
-      name: "Bouton acheter",
-      desc: "Paiement Stripe simple, sans panier. 1,5 % + 0,25 € par transaction pour Stripe.",
-      price: "290 €"
-    },
-    {
-      name: "E-commerce complet",
-      desc: "Panier, stock, livraison, relances panier. Sans abonnement mensuel. 1,5 % + 0,25 € par transaction pour Stripe.",
-      price: "1 190 €"
-    },
-    {
-      name: "Multilingue",
-      desc: "Votre site dans une autre langue.",
-      price: "390 €"
-    },
-    {
-      name: "Réservation en ligne",
-      desc: "Planning, créneaux, rappels automatiques.",
-      price: "490 €"
-    },
-    {
-      name: "Fonctionnalité métier",
-      desc: "Un besoin spécifique ? Parlons-en.",
-      price: "Sur devis"
-    }
-  ] as OfferOption[]
+  ] as OfferIncluded[]
 }
+
+// Les deux formats présentés ensemble sur la homepage.
+export const jourJ: OfferTier = {
+  name: "Le Jour J",
+  href: "/jour-j",
+  pitch: "L'atelier d'une journée : vous apportez les contenus, on met le site en ligne.",
+  price: "690 €",
+  note: "Paiement en une fois.",
+  cta: "Découvrir Le Jour J",
+  highlights: [
+    "Site en ligne le soir même",
+    "CMS Storyblok inclus + guide",
+    "Migration et redirections 301",
+    "Sur vos comptes, zéro abonnement"
+  ]
+}
+
+export const complet: OfferTier = {
+  name: "Le Complet",
+  href: "/complet",
+  pitch: "Un projet sur 30 jours : rebranding, textes, design sur-mesure et suivi humain.",
+  price: offer.price,
+  note: `ou ${offer.installments}.`,
+  cta: "Découvrir Le Complet",
+  highlights: [
+    "Branding / Rebranding : logo, couleurs, typographies",
+    "Création des textes : copywriting et SEO",
+    "Design sur-mesure, 3 allers-retours",
+    "Tout inclus, même l'e-commerce",
+    "Pages illimitées",
+    "CMS Storyblok + formation 1:1",
+    "Support humain 1 an"
+  ]
+}
+
+export const tiers: OfferTier[] = [jourJ, complet]

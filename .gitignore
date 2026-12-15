@@ -29,3 +29,7 @@ gsc-*.csv
 
 # jetbrains setting folder
 .idea/
+
+# Fichiers sensibles hors repo
+*stripe_backup_code*
+vercel-recovery-codes*.txt

@@ -6,8 +6,8 @@ interface Props {
 }
 
 const {
-  title = 'huitquatre — Agence web tout compris à 1 990 €',
-  description = 'Site sur-mesure, performant et écologique : rebranding, design, hébergement et maintenance inclus. 1 990 € une fois, sans frais récurrents.',
+  title = 'huitquatre — Sites web tout compris, dès 690 €',
+  description = 'Deux formats : Le Jour J, votre site en ligne en une journée (690 €), ou Le Complet en 30 jours (1 990 €). Sans frais récurrents.',
   noindex = false,
 } = Astro.props;
 
@@ -32,7 +32,7 @@ const org = {
   logo: url("/logo-bw.svg"),
   image: ogImage,
   description:
-    "Agence web à Piolenc (Vaucluse) : sites internet statiques, sur-mesure, performants et écologiques. Offre unique à 1 990 € payés une fois, hébergement et maintenance inclus.",
+    "Agence web à Piolenc (Vaucluse) : sites internet statiques, sur-mesure, performants et écologiques. Le Jour J en une journée (690 €) ou Le Complet en 30 jours (1 990 €), sans frais récurrents.",
   slogan: "le silence qui en dit long.",
   priceRange: "€€",
   foundingDate: "2019",
@@ -55,16 +55,25 @@ const org = {
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Offre huitquatre",
+    name: "Offres huitquatre",
     itemListElement: [
       {
         "@type": "Offer",
-        name: "Site complet — offre unique",
+        name: "Le Jour J — site en une journée",
+        price: "690",
+        priceCurrency: "EUR",
+        description:
+          "Un atelier d'une journée : comptes créés à 9 h, site en ligne à 18 h. CMS Storyblok, migration et redirections 301.",
+        url: url("/jour-j"),
+      },
+      {
+        "@type": "Offer",
+        name: "Le Complet — site complet en 30 jours",
         price: "1990",
         priceCurrency: "EUR",
         description:
-          "Rebranding, design et site internet livré en 30 jours. Un seul paiement, hébergement et maintenance inclus.",
-        url: url("/offre"),
+          "Rebranding, design sur-mesure, création des textes et site internet livré en 30 jours. Hébergement, maintenance et support humain 1 an inclus.",
+        url: url("/complet"),
       },
     ],
   },

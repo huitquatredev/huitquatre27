@@ -2,7 +2,8 @@
   "trailingSlash": false,
   "cleanUrls": true,
   "redirects": [
-    { "source": "/test-site-web", "destination": "/offre", "permanent": true },
+    { "source": "/test-site-web", "destination": "/complet", "permanent": true },
+    { "source": "/offre", "destination": "/complet", "permanent": true },
     { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/sitemap-0.xml", "destination": "/sitemap.xml", "permanent": true },
     {

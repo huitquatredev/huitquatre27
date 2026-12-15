@@ -1,0 +1,277 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Button from "../Button/Button.astro";
+import PriceBand from "./PriceBand.astro";
+import FAQ from "../FAQ/FAQ.astro";
+import FinalCTA from "../CTA/FinalCTA.astro";
+import Footer from "../Footer/Footer.astro";
+import type { FaqItem } from "../../data/faq";
+
+interface FinalCtaProps {
+  marqueeItems?: string[];
+  lineA?: string;
+  lineB?: string;
+  priceHtml?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  note?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  accent: string;
+  subtitle: string;
+  price: string;
+  once: string;
+  marqueeItems: string[];
+  showCta?: boolean;
+  ctaHref?: string;
+  ctaLabel?: string;
+  faqItems: FaqItem[];
+  faqEyebrow?: string;
+  faqTitleA?: string;
+  faqTitleB?: string;
+  faqSectionId?: string;
+  finalCta?: FinalCtaProps;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  accent,
+  subtitle,
+  price,
+  once,
+  marqueeItems,
+  showCta = true,
+  ctaHref = "/contact",
+  ctaLabel = "Démarrer mon projet",
+  faqItems,
+  faqEyebrow = "Questions",
+  faqTitleA = "Questions",
+  faqTitleB = "fréquentes.",
+  faqSectionId = "faq-offre",
+  finalCta,
+} = Astro.props;
+---
+
+<Layout {title} {description}>
+  <main class="opage">
+    <header class="opage__hero">
+      <p class="opage__eyebrow">{eyebrow}</p>
+      <h1 class="opage__title">{heading}{" "}<span class="opage__accent">{accent}</span></h1>
+      <p class="opage__subtitle">{subtitle}</p>
+    </header>
+
+    <PriceBand price={price} once={once} items={marqueeItems} />
+
+    {showCta && (
+      <div class="opage__hero-cta" data-reveal>
+        <Button href={ctaHref}>{ctaLabel}</Button>
+      </div>
+    )}
+
+    <slot />
+  </main>
+
+  <FAQ
+    items={faqItems}
+    eyebrow={faqEyebrow}
+    titleA={faqTitleA}
+    titleB={faqTitleB}
+    sectionId={faqSectionId}
+  />
+  <FinalCTA {...(finalCta ?? {})} />
+  <Footer />
+</Layout>
+
+<style is:global>
+  .opage {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--container-padding) var(--space-3xl);
+  }
+  .opage__eyebrow {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-neutral);
+    margin-bottom: var(--space-sm);
+  }
+  .opage__title {
+    color: var(--color-primary);
+    font-size: var(--text-4xl);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .opage__accent { color: var(--color-argile); display: block; }
+  .opage__subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-neutral);
+    max-width: 600px;
+    margin-top: var(--space-md);
+  }
+  .opage__hero-cta { margin-top: var(--space-lg); }
+  .opage__block { margin-top: var(--space-2xl); }
+  .opage__heading {
+    font-size: var(--text-2xl);
+    text-transform: uppercase;
+    margin-bottom: var(--space-md);
+  }
+  .opage__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+  .opage__item {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+    padding: var(--space-md);
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--color-accent-ink);
+  }
+  .opage__item svg { flex-shrink: 0; margin-top: 2px; }
+  .opage__item div { display: flex; flex-direction: column; gap: 2px; }
+  .opage__item strong { font-size: var(--text-base); color: var(--color-primary); }
+  .opage__item span { font-size: var(--text-sm); color: var(--color-neutral); }
+  .opage__item span a {
+    color: var(--color-accent-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .opage__calendar {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+  .opage__step {
+    padding: var(--space-md);
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .opage__week {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-secondary);
+    background: var(--color-accent);
+    padding: 2px 10px;
+    border-radius: 2.5em;
+    margin-bottom: var(--space-sm);
+  }
+  .opage__step strong {
+    display: block;
+    font-size: var(--text-base);
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+  }
+  .opage__step ul {
+    list-style: disc;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: var(--text-sm);
+    color: var(--color-neutral);
+  }
+  .opage__commitments {
+    margin-top: var(--space-md);
+    font-size: var(--text-sm);
+    color: var(--color-neutral);
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-md);
+  }
+  .opage__commitments a,
+  .opage__cross a {
+    color: var(--color-accent-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .opage__cross {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    border-left: 3px solid var(--color-accent);
+    font-size: var(--text-base);
+    color: var(--color-neutral);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+  .opage__table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  .opage__table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+  .opage__table th,
+  .opage__table td {
+    padding: var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .opage__table thead th {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    color: var(--color-neutral);
+  }
+  .opage__table tbody th { color: var(--color-primary); font-weight: 700; }
+  .opage__table td { color: var(--color-neutral); }
+  .opage__table td a {
+    color: var(--color-accent-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .opage__hq { color: var(--color-accent-ink) !important; font-weight: 700; }
+  .opage__total th,
+  .opage__total td { border-bottom: none; font-size: var(--text-lg); }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-reveal].is-in { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    .opage__title { font-size: var(--text-2xl); }
+    .opage__grid,
+    .opage__calendar { grid-template-columns: 1fr; }
+    [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const blocks = Array.from(document.querySelectorAll(".opage [data-reveal]"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    blocks.forEach((b) => io.observe(b));
+  });
+</script>

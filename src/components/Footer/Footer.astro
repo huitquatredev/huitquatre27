@@ -3,7 +3,8 @@
 const letters = ["h", "u", "i", "t", "q", "u", "a", "t", "r", "e"];
 const links = [
   { label: "Portfolio", href: "/realisations" },
-  { label: "Offre", href: "/offre" },
+  { label: "Le Jour J", href: "/jour-j" },
+  { label: "Le Complet", href: "/complet" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
@@ -91,6 +92,7 @@ const links = [
     text-transform: uppercase;
     letter-spacing: -0.02em;
     color: var(--color-primary);
+    white-space: nowrap;
     transition: color var(--transition-base);
   }
   .footer__link:hover { color: var(--color-accent-ink); }
@@ -162,11 +164,16 @@ const links = [
   }
   .footer__letter { display: inline-block; will-change: clip-path; }
 
-  @media (min-width: 769px) {
-    .footer__nav { grid-template-columns: repeat(4, 1fr); }
-    .footer__link:nth-child(2) { text-align: center; }
-    .footer__link:nth-child(3) { text-align: center; }
-    .footer__link:nth-child(4) { text-align: right; }
+  @media (min-width: 1024px) {
+    .footer__nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+  }
+  @media (max-width: 380px) {
+    .footer__nav { grid-template-columns: 1fr; }
   }
 </style>
 

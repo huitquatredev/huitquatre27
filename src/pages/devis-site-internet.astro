@@ -21,11 +21,16 @@ const lines = [
     detail: "Sans frais, sans organisme de crédit",
     price: offer.installments,
   },
-  ...offer.options.map((option) => ({
-    label: option.name,
-    detail: option.desc,
-    price: option.price,
-  })),
+  {
+    label: "E-commerce, multilingue, réservation, fonctionnalité métier",
+    detail: "Tout est inclus, sans supplément",
+    price: "Inclus",
+  },
+  {
+    label: "Frais Stripe",
+    detail: "Par transaction, uniquement avec un e-commerce ou un bouton de paiement",
+    price: "1,5 % + 0,25 €",
+  },
   {
     label: "Nom de domaine",
     detail: "À votre charge, chez le registrar de votre choix",
@@ -46,7 +51,7 @@ const faq: FaqItem[] = [
   },
   {
     q: "Que se passe-t-il si mon projet ne rentre pas dans l'offre ?",
-    a: "Deux options : les options chiffrées ci-dessus, ou un devis sur-mesure pour une fonctionnalité métier. Dans les deux cas, le prix est fixé <strong>avant</strong> de commencer.",
+    a: "L'offre couvre déjà l'essentiel : e-commerce, multilingue, réservation et fonctionnalité métier compris. Si votre besoin sort vraiment du cadre, on en parle et on fixe un <strong>devis sur-mesure</strong> avant de commencer.",
   },
   {
     q: "Y a-t-il des frais récurrents après la livraison ?",
@@ -61,15 +66,6 @@ const faq: FaqItem[] = [
     a: "Parce que la prestation est cadrée et qu'un prix public fait gagner du temps aux deux côtés. Vous savez si c'est dans votre budget avant même de nous écrire.",
   },
 ];
-
-const pricedOptions = offer.options
-  .map((option) => ({
-    "@type": "Offer",
-    name: option.name,
-    price: option.price.replace(/[^\d.,]/g, "").replace(",", "."),
-    priceCurrency: "EUR",
-  }))
-  .filter((option) => option.price !== "");
 
 const service = {
   "@context": "https://schema.org",
@@ -88,9 +84,8 @@ const service = {
         name: "Site complet",
         price: "1990",
         priceCurrency: "EUR",
-        url: url("/offre"),
+        url: url("/complet"),
       },
-      ...pricedOptions,
     ],
   },
 };
@@ -107,7 +102,7 @@ const breadcrumb = {
 
 <Layout
   title="Devis site internet — prix fixe 1 990 € | huitquatre"
-  description="Pas de devis au temps passé : un prix fixe de 1 990 €, des options chiffrées et un devis qui tient sur une page. Réponse sous 24 h ouvrées."
+  description="Pas de devis au temps passé : un prix fixe de 1 990 €, tout inclus, même l'e-commerce, et un devis qui tient sur une page. Réponse sous 24 h ouvrées."
 >
   <script type="application/ld+json" set:html={JSON.stringify(service)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />
@@ -117,12 +112,12 @@ const breadcrumb = {
       <p class="devis__eyebrow">Devis & tarifs</p>
       <h1 class="devis__title">Un devis clair.<br /><span class="devis__accent">Pas de surprise.</span></h1>
       <p class="devis__subtitle">
-        Pas de facture au temps passé, pas de ligne cachée. Un prix fixe, des options
-        chiffrées, et un devis qui tient sur une page.
+        Pas de facture au temps passé, pas de ligne cachée. Un prix fixe, tout inclus,
+        et un devis qui tient sur une page.
       </p>
       <div class="devis__actions">
         <Button href="/contact" size="large">Demander mon devis</Button>
-        <Button href="/offre" variant="ghost">Voir l'offre complète →</Button>
+        <Button href="/complet" variant="ghost">Voir l'offre complète →</Button>
       </div>
 
       <dl class="devis__facts">
@@ -135,8 +130,8 @@ const breadcrumb = {
     <section class="devis__section">
       <h2 class="devis__heading">Le calcul, en une ligne</h2>
       <p class="devis__lead">
-        Un prix de base, des options connues à l'avance. Additionnez ce dont vous avez
-        besoin, le reste ne vous sera pas facturé.
+        Un prix de base, tout inclus. Pas d'option à ajouter : e-commerce, multilingue,
+        réservation et fonctionnalité métier font partie du projet.
       </p>
       <div class="devis__table-wrap">
         <table class="devis__table">
@@ -157,8 +152,8 @@ const breadcrumb = {
         </table>
       </div>
       <p class="devis__example">
-        Exemple : site complet + réservation en ligne = <strong>2 480 €, une fois</strong>.
-        Pas d'abonnement, pas de frais de maintenance.
+        Tout est inclus dans le prix de base. Seuls le nom de domaine (~15 €/an) et les frais Stripe,
+        si vous ajoutez un e-commerce ou un bouton de paiement, restent à votre charge.
       </p>
     </section>
 
@@ -173,8 +168,8 @@ const breadcrumb = {
         ))}
       </ul>
       <p class="devis__lead devis__after-grid">
-        Les trois autres — formulaire de contact, support humain 1 an, pages sans surcoût —
-        sont détaillés sur <a href="/offre">la page offre</a>.
+        Le reste — formation, hébergement, support, textes, e-commerce, multilingue —
+        est détaillé sur <a href="/complet">la page Le Complet</a>.
       </p>
     </section>
 
@@ -187,8 +182,8 @@ const breadcrumb = {
         vôtre.
       </p>
       <p class="devis__lead">
-        Et si votre besoin sort du cadre ? Il y a les options, ou un devis sur-mesure.
-        Dans les deux cas, le montant est fixé avant le premier jour de travail.
+        Et si votre besoin sort vraiment du cadre ? On le cadre ensemble, avec un devis
+        sur-mesure ; le montant est fixé avant le premier jour de travail.
       </p>
     </section>
 
@@ -203,7 +198,7 @@ const breadcrumb = {
         <li class="devis__step">
           <span>02 — Une page</span>
           <strong>Vous recevez le devis</strong>
-          <p>Le prix, les options retenues, le calendrier. Pas de PDF de douze pages.</p>
+          <p>Le prix, le périmètre et le calendrier. Pas de PDF de douze pages.</p>
         </li>
         <li class="devis__step">
           <span>03 — Une heure</span>
@@ -219,7 +214,7 @@ const breadcrumb = {
 
     <p class="devis__back">
       ← <a href="/agence-web-avignon">Agence web à Avignon</a> ·
-      <a href="/offre">L'offre complète</a>
+      <a href="/complet">L'offre complète</a>
     </p>
   </main>
 

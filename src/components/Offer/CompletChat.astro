@@ -1,0 +1,398 @@
+---
+// Formulaire interactif spécifique à l'offre Le Complet.
+// Le contenu du chat est créé en JS, d'où les styles globaux préfixés chat__.
+---
+
+<div class="chat" data-chat aria-live="polite" data-lenis-prevent></div>
+<input class="chat__hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+<style is:global>
+  .chat {
+    max-width: 760px;
+    margin-top: var(--space-lg);
+    height: min(600px, 72vh);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .chat::-webkit-scrollbar { display: none; }
+  .chat__row { display: flex; gap: var(--space-sm); align-items: flex-end; animation: chatIn 0.3s ease; }
+  .chat__row--user { justify-content: flex-end; }
+  @keyframes chatIn { from { opacity: 0; transform: translateY(8px); } }
+  .chat__avatar {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chat__bubble {
+    max-width: 80%;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    background: var(--surface-2);
+    color: var(--color-primary);
+    border-bottom-left-radius: 4px;
+  }
+  .chat__row--user .chat__bubble {
+    background: var(--color-accent);
+    color: var(--color-secondary);
+    font-weight: 500;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 4px;
+  }
+  .chat__typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .chat__typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-neutral);
+    animation: blink 1s infinite;
+  }
+  .chat__typing span:nth-child(2) { animation-delay: 0.15s; }
+  .chat__typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .chat__choices { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 40px; }
+  .chat__chip {
+    padding: 8px 16px;
+    border-radius: 2.5em;
+    border: 1px solid var(--accent-chip-border);
+    color: var(--color-accent-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    transition: background-color var(--transition-base), color var(--transition-base), opacity var(--transition-base);
+  }
+  .chat__chip:hover:not(:disabled) { background: var(--color-accent-light); }
+  .chat__chip:disabled { opacity: 0.4; cursor: default; }
+  .chat__chip.is-on { background: var(--color-accent); color: var(--color-secondary); }
+  .chat__chip--next {
+    background: var(--color-accent);
+    color: var(--color-secondary);
+    border-color: var(--color-accent);
+    margin-left: auto;
+  }
+  .chat__chip--next:hover:not(:disabled) { background: var(--color-accent-ink); border-color: var(--color-accent-ink); }
+  .chat__input-row { display: flex; gap: 8px; padding-left: 40px; }
+  .chat__input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 16px;
+    border-radius: 2.5em;
+    background: var(--input-bg);
+    border: 1px solid var(--line-strong);
+    color: var(--color-primary);
+    font-size: var(--text-base);
+    font-family: inherit;
+  }
+  .chat__input:focus { outline: none; border-color: var(--color-accent-ink); }
+  .chat__send {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chat__send:disabled { opacity: 0.5; }
+  .chat__hp { position: absolute; left: -9999px; }
+  .chat__recap { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
+  .chat__recap strong { color: var(--color-accent-ink); }
+  .chat__edit {
+    font-size: var(--text-xs);
+    color: var(--color-neutral);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-left: 6px;
+  }
+  .chat__edit:hover { color: var(--color-accent-ink); }
+  .chat__err { color: var(--color-alert); font-size: var(--text-sm); padding-left: 40px; }
+
+  @media (max-width: 768px) {
+    .chat__bubble { max-width: 90%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat__row,
+    .chat__typing span { animation: none; }
+    .chat { scroll-behavior: auto; }
+  }
+</style>
+
+<script>
+  import { track } from "@vercel/analytics";
+
+  const ENDPOINT = "/api/contact";
+  const PRIORITIES: Record<string, string> = {
+    rebranding: "Rebranding / identité",
+    design: "Design sur-mesure",
+    textes: "Textes et SEO éditorial",
+    ecommerce: "E-commerce / paiement",
+    multilingue: "Multilingue",
+    reservation: "Réservation en ligne",
+    metier: "Fonctionnalité métier",
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const chat = document.querySelector("[data-chat]") as HTMLElement;
+    if (!chat) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, reduceMotion ? 0 : ms));
+    const state: Record<string, string> = { needs: "" };
+    const selected = new Set<string>();
+
+    function scrollDown() {
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function row(kind: "bot" | "user", html: string): HTMLElement {
+      const div = document.createElement("div");
+      div.className = `chat__row chat__row--${kind}`;
+      div.innerHTML = kind === "bot"
+        ? `<span class="chat__avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 400 400" fill="#F7F3E8"><path d="M99.758 64h115.219a10.103 10.103 0 0 1 10.104 10.103v88.143a10.103 10.103 0 0 1-10.104 10.103H99.758a10.103 10.103 0 0 1-10.104-10.103V74.103A10.103 10.103 0 0 1 99.758 64"/><path d="M235.184 226.524h115.22a10.103 10.103 0 0 1 10.104 10.104v88.142a10.103 10.103 0 0 1-10.104 10.104h-115.22a10.103 10.103 0 0 1-10.103-10.104v-88.142a10.103 10.103 0 0 1 10.103-10.104"/><path d="M302.898 64h47.506a10.103 10.103 0 0 1 10.104 10.103v88.143a10.103 10.103 0 0 1-10.104 10.103h-47.506a10.103 10.103 0 0 1-10.104-10.103V74.103A10.103 10.103 0 0 1 302.898 64"/><path d="M99.758 226.524h47.506a10.103 10.103 0 0 1 10.103 10.104v88.142a10.103 10.103 0 0 1-10.103 10.104h-47.506a10.103 10.103 0 0 1-10.104-10.104v-88.142a10.103 10.103 0 0 1 10.104-10.104"/></svg></span><div class="chat__bubble">${html}</div>`
+        : `<div class="chat__bubble">${html}</div>`;
+      chat.appendChild(div);
+      scrollDown();
+      return div;
+    }
+
+    async function say(html: string) {
+      const typing = row("bot", `<span class="chat__typing" aria-hidden="true"><span></span><span></span><span></span></span>`);
+      await wait(650);
+      typing.querySelector(".chat__bubble")!.innerHTML = html;
+      scrollDown();
+    }
+
+    function choose(choices: { label: string; value: string; hint?: string }[]): Promise<string> {
+      return new Promise((resolve) => {
+        const wrap = document.createElement("div");
+        wrap.className = "chat__choices";
+        wrap.innerHTML = choices.map((c) =>
+          `<button type="button" class="chat__chip" data-value="${c.value}">${c.label}${c.hint ? ` <small>${c.hint}</small>` : ""}</button>`
+        ).join("");
+        chat.appendChild(wrap);
+        scrollDown();
+        wrap.addEventListener("click", (e) => {
+          const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".chat__chip");
+          if (!btn || btn.disabled) return;
+          wrap.querySelectorAll("button").forEach((b) => ((b as HTMLButtonElement).disabled = true));
+          const label = btn.textContent?.trim() || "";
+          row("user", label);
+          resolve(btn.dataset.value || "");
+        });
+      });
+    }
+
+    function askText(opts: { placeholder?: string; type?: string; optional?: boolean; validate?: (v: string) => string | null }): Promise<string> {
+      return new Promise((resolve) => {
+        const wrap = document.createElement("div");
+        wrap.className = "chat__input-row";
+        wrap.innerHTML = `
+          <input class="chat__input" type="${opts.type || "text"}" placeholder="${opts.placeholder || "Écrivez ici…"}" autocomplete="off" />
+          <button type="button" class="chat__send" aria-label="Envoyer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 19L21 12L14 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          ${opts.optional ? `<button type="button" class="chat__chip" data-skip>Passer</button>` : ""}`;
+        chat.appendChild(wrap);
+        const input = wrap.querySelector("input")!;
+        input.focus();
+        scrollDown();
+        const done = (value: string) => {
+          wrap.querySelectorAll("button").forEach((b) => ((b as HTMLButtonElement).disabled = true));
+          input.disabled = true;
+          row("user", value || "<i>Passé</i>");
+          resolve(value);
+        };
+        const submit = () => {
+          const v = input.value.trim();
+          if (!v && opts.optional) return done("");
+          if (opts.validate) {
+            const err = opts.validate(v);
+            if (err) {
+              const p = document.createElement("p");
+              p.className = "chat__err";
+              p.textContent = err;
+              wrap.after(p);
+              setTimeout(() => p.remove(), 2500);
+              return;
+            }
+          } else if (!v) return;
+          done(v);
+        };
+        wrap.querySelector(".chat__send")!.addEventListener("click", submit);
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+        wrap.querySelector("[data-skip]")?.addEventListener("click", () => done(""));
+      });
+    }
+
+    function esc(s: string) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    async function prioritiesStep() {
+      await say("Qu'est-ce qui compte le plus pour vous ? <strong>Cochez ce qui vous parle.</strong> Tout est inclus dans Le Complet, sans supplément.");
+      const wrap = document.createElement("div");
+      wrap.className = "chat__choices";
+      wrap.innerHTML = Object.entries(PRIORITIES).map(([id, label]) =>
+        `<button type="button" class="chat__chip" data-id="${id}">${label}</button>`
+      ).join("") + `<button type="button" class="chat__chip chat__chip--next" data-next>Continuer →</button>`;
+      chat.appendChild(wrap);
+      scrollDown();
+      selected.forEach((id) => wrap.querySelector(`[data-id="${id}"]`)?.classList.add("is-on"));
+      await new Promise<void>((resolve) => {
+        wrap.addEventListener("click", (e) => {
+          const next = (e.target as HTMLElement).closest("[data-next]");
+          if (next) {
+            wrap.querySelectorAll("button").forEach((b) => ((b as HTMLButtonElement).disabled = true));
+            const names = Array.from(selected).map((id) => PRIORITIES[id]);
+            const label = names.length ? names.join(", ") : "Aucune priorité particulière";
+            row("user", label);
+            state.needs = label;
+            resolve();
+            return;
+          }
+          const chip = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-id]");
+          if (!chip || chip.disabled) return;
+          const id = chip.dataset.id!;
+          if (selected.has(id)) {
+            selected.delete(id);
+            chip.classList.remove("is-on");
+          } else {
+            selected.add(id);
+            chip.classList.add("is-on");
+          }
+        });
+      });
+    }
+
+    async function askProject() {
+      await say("C'est pour <strong>quel type de projet ?</strong>");
+      const project = await choose([
+        { label: "Site vitrine", value: "Site vitrine" },
+        { label: "Boutique en ligne", value: "Boutique en ligne" },
+        { label: "Refonte", value: "Refonte d'un site existant" },
+        { label: "Autre", value: "Autre" },
+      ]);
+      if (project !== "Autre") return project;
+      await say("Dites-m'en plus en une phrase.");
+      return await askText({ placeholder: "Ex. site pour mon restaurant…" });
+    }
+
+    async function stepProject() {
+      state.project = await askProject();
+    }
+
+    async function stepSite() {
+      await say("Avez-vous déjà un site, ou on part d'une page blanche ?");
+      const hasSite = await choose([
+        { label: "Oui, j'ai déjà un site", value: "oui" },
+        { label: "Non, création", value: "non" },
+      ]);
+      if (hasSite === "oui") {
+        await say("Notez-moi son adresse, j'irai y jeter un œil avant de vous répondre.");
+        state.site = await askText({ placeholder: "monsite.fr", optional: true });
+      } else {
+        state.site = "Création";
+        await say("Parfait, on part d'une page blanche. C'est mon terrain préféré.");
+      }
+    }
+
+    async function stepIdentity() {
+      await say("Comment puis-je vous appeler ?");
+      state.name = await askText({ placeholder: "Votre nom" });
+      await say(`Enchanté ${esc(state.name)} ! <strong>Votre email</strong> pour vous répondre sous 24 h ?`);
+      state.email = await askText({
+        placeholder: "vous@exemple.fr",
+        type: "email",
+        validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : "Hmm, cet email semble invalide.",
+      });
+    }
+
+    async function stepMessage() {
+      await say("Dernière étape : <strong>pouvez-vous me dire un mot sur votre projet ?</strong> Activité, envies, délais…");
+      state.message = await askText({ placeholder: "Racontez-moi tout…", optional: true });
+    }
+
+    function clearEnd() {
+      chat.querySelectorAll("[data-recap],[data-send]").forEach((el) => el.remove());
+    }
+
+    async function editStep(kind: string) {
+      clearEnd();
+      if (kind === "project") await stepProject();
+      else if (kind === "site") await stepSite();
+      else if (kind === "needs") await prioritiesStep();
+      else if (kind === "identity") await stepIdentity();
+      else if (kind === "message") await stepMessage();
+      showRecap();
+    }
+
+    function showRecap() {
+      clearEnd();
+      const rc = row("bot", `<div class="chat__recap"><strong>Récapitulatif</strong><span>Projet : ${esc(state.project)} <button type="button" class="chat__edit" data-edit="project">Modifier</button></span><span>Site actuel : ${esc(state.site) || "—"} <button type="button" class="chat__edit" data-edit="site">Modifier</button></span><span>Priorités : ${esc(state.needs) || "—"} <button type="button" class="chat__edit" data-edit="needs">Modifier</button></span><span>Offre : Le Complet — 1 990 € une fois (ou 4 × 497,50 € sans frais)</span><span>Contact : ${esc(state.name)} — ${esc(state.email)} <button type="button" class="chat__edit" data-edit="identity">Modifier</button></span>${state.message ? `<span>Message : ${esc(state.message)} <button type="button" class="chat__edit" data-edit="message">Modifier</button></span>` : ""}</div>`);
+      rc.dataset.recap = "";
+      rc.querySelectorAll("[data-edit]").forEach((b) =>
+        b.addEventListener("click", () => editStep((b as HTMLElement).dataset.edit || ""))
+      );
+      const send = row("bot", `<button type="button" class="chat__chip" data-send>Envoyer ma demande →</button>`);
+      send.dataset.send = "";
+      send.querySelector("[data-send]")!.addEventListener("click", async (e) => {
+        const btn = e.target as HTMLButtonElement;
+        btn.disabled = true;
+        btn.textContent = "Envoi…";
+        try {
+          const gotcha = document.querySelector<HTMLInputElement>('.chat__hp[name="_gotcha"]')?.value || "";
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: "complet",
+              name: state.name,
+              email: state.email,
+              project: state.project,
+              site: state.site || "—",
+              needs: state.needs || "Aucune priorité particulière",
+              message: state.message || "—",
+              _gotcha: gotcha,
+            }),
+          });
+          const data = await res.json().catch(() => ({} as { error?: string }));
+          if (!res.ok) throw new Error(data.error || "Envoi refusé, réessayez.");
+          row("bot", "<strong>Bien reçu ! 🎉</strong> Je vous réponds sous 24 h ouvrées. À très vite.");
+          track("contact_submit", { offer: "complet", project: state.project });
+        } catch (err) {
+          row("bot", `<strong>Oups.</strong> ${(err as Error).message} Vous pouvez aussi me décrire votre projet par email le temps que ça remarche.`);
+          btn.disabled = false;
+          btn.textContent = "Réessayer →";
+        }
+        scrollDown();
+      }, { once: true });
+    }
+
+    async function run() {
+      await say("Parlons de votre projet Le Complet. Quelques questions pour cadrer votre site — tout est inclus, sans engagement.");
+      state.project = await askProject();
+      await stepSite();
+      await prioritiesStep();
+      await stepIdentity();
+      await stepMessage();
+      showRecap();
+    }
+
+    run();
+  });
+</script>

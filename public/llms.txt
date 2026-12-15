@@ -1,11 +1,12 @@
 # huitquatre
 
-> Agence web à Piolenc (Vaucluse). Sites internet statiques, performants et écologiques. Un seul paiement de 1 990 €, hébergement et maintenance inclus.
+> Agence web à Piolenc (Vaucluse). Sites internet statiques, performants et écologiques. Le Jour J en une journée (690 €) ou Le Complet en 30 jours (1 990 €), sans frais récurrents.
 
 ## Pages clés
 
-- [Accueil](https://www.huitquatre.fr/): l'offre, les réalisations et les questions fréquentes.
-- [L'offre](https://www.huitquatre.fr/offre): ce qui est inclus, le calendrier de 30 jours, le coût réel sur 5 ans et les garanties.
+- [Accueil](https://www.huitquatre.fr/): les offres, les réalisations et les questions fréquentes.
+- [Le Jour J](https://www.huitquatre.fr/jour-j): le site en ligne en une journée, 690 €, ce qui est inclus et le déroulé.
+- [Le Complet](https://www.huitquatre.fr/complet): le site complet en 30 jours, 1 990 €, ce qui est inclus, le calendrier et les garanties.
 - [Devis et tarifs](https://www.huitquatre.fr/devis-site-internet): prix fixe, options chiffrées et paiement en 4 fois.
 - [Agence web à Avignon](https://www.huitquatre.fr/agence-web-avignon): l'agence pour Avignon et le Vaucluse.
 - [Comment créer un site internet](https://www.huitquatre.fr/comment-creer-site-internet): les quatre options, leur coût sur 5 ans, les étapes et les erreurs à éviter.

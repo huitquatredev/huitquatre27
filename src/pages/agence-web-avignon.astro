@@ -17,7 +17,7 @@ const localFaq: FaqItem[] = [
   },
   {
     q: "Faut-il se déplacer pour travailler ensemble ?",
-    a: "Non. Tout se fait en visio, avec un calendrier partagé et une URL de preview en temps réel. L'atelier est à Piolenc, à 25 km d'Avignon : on s'y voit pour le lancement et la formation si vous préférez le faire de vive voix.",
+    a: "Non. Tout se fait en visio, avec un calendrier partagé et une URL de preview en temps réel. L'agence est à Piolenc, à 25 km d'Avignon : on s'y voit pour le lancement et la formation si vous préférez le faire de vive voix.",
   },
   {
     q: "Travaillez-vous avec des entreprises hors d'Avignon ?",
@@ -49,7 +49,7 @@ const service = {
     price: "1990",
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
-    url: url("/offre"),
+    url: url("/complet"),
   },
 };
 
@@ -76,7 +76,7 @@ const breadcrumb = {
       <h1 class="av__title">Agence web<br /><span class="av__accent">à Avignon.</span></h1>
       <p class="av__subtitle">
         Un site sur-mesure, performant et écologique, livré en 30 jours. Un seul prix,
-        hébergement et maintenance inclus. L'atelier est à Piolenc, à 25 km.
+        hébergement et maintenance inclus. L'agence est à Piolenc, à 25 km.
       </p>
       <div class="av__actions">
         <Button href="/contact" size="large">Démarrer mon projet</Button>
@@ -86,7 +86,7 @@ const breadcrumb = {
       <dl class="av__facts">
         <div><dt>Prix</dt><dd>{offer.price}, une fois</dd></div>
         <div><dt>Délai</dt><dd>30 jours</dd></div>
-        <div><dt>Atelier</dt><dd>Piolenc, à 25 km</dd></div>
+        <div><dt>Agence</dt><dd>Piolenc, à 25 km</dd></div>
       </dl>
     </header>
 
@@ -199,7 +199,7 @@ const breadcrumb = {
       </ol>
     </section>
 
-    <p class="av__back">← <a href="/offre">Voir l'offre complète</a> · <a href="/realisations">Les réalisations</a></p>
+    <p class="av__back">← <a href="/complet">Voir l'offre complète</a> · <a href="/realisations">Les réalisations</a></p>
   </main>
 
   <FAQ items={localFaq} eyebrow="Avignon" titleA="Questions" titleB="locales." sectionId="faq-avignon" />

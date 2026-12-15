@@ -1,7 +1,26 @@
 ---
 import Button from "../Button/Button.astro";
 // FinalCTA — full accent breakout: lime section, black type, marquee band
-const marqueeItems = ["Sans abonnement", "Sans surprise", "En ligne en 30 jours", "Design inclus"];
+
+interface Props {
+  marqueeItems?: string[];
+  lineA?: string;
+  lineB?: string;
+  priceHtml?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  note?: string;
+}
+
+const {
+  marqueeItems = ["Rapide ou serein", "Sans abonnement", "Sans surprise", "Design inclus"],
+  lineA = "Sans attendre.",
+  lineB = "Sans souci.",
+  priceHtml = `Le Jour J 690 € pour aller vite. Le Complet 1 990 € <span class="final__nowrap">(ou 4 × 497,50 €, sans frais)</span> pour l'esprit tranquille.`,
+  ctaHref = "/jour-j#reserver",
+  ctaLabel = "Réserver une date",
+  note = "Réponse sous 24 h ouvrées. Sans engagement.",
+} = Astro.props;
 ---
 
 <section class="final" id="contact">
@@ -21,12 +40,12 @@ const marqueeItems = ["Sans abonnement", "Sans surprise", "En ligne en 30 jours"
 
   <div class="final__body" data-reveal>
     <h2 class="final__title">
-      <span class="final__line">Votre site</span>
-      <span class="final__line final__line--outline">en 30 jours.</span>
+      <span class="final__line">{lineA}</span>
+      <span class="final__line final__line--outline">{lineB}</span>
     </h2>
-    <p class="final__price">1 990 €, une fois. Ou 4 × 497,50 € sans frais.</p>
-    <Button href="/contact" theme="inverted" size="large">Démarrer mon projet</Button>
-    <p class="final__note">Réponse sous 24 h ouvrées. Sans engagement.</p>
+    <p class="final__price" set:html={priceHtml}></p>
+    <Button href={ctaHref} theme="inverted" size="large">{ctaLabel}</Button>
+    <p class="final__note">{note}</p>
   </div>
 </section>
 
@@ -84,6 +103,7 @@ const marqueeItems = ["Sans abonnement", "Sans surprise", "En ligne en 30 jours"
     font-size: var(--text-xl);
     font-weight: 700;
   }
+  .final__price :global(.final__nowrap) { white-space: nowrap; }
   .final__body :global(.btn) { margin-top: var(--space-lg); }
   /* Bouton lin sur le fond forêt. */
   .final :global(.btn[data-btn-theme="inverted"]) {

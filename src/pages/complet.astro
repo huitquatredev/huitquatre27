@@ -1,0 +1,192 @@
+---
+import OfferPage from "../components/Offer/OfferPage.astro";
+import CompletChat from "../components/Offer/CompletChat.astro";
+import { offer } from "../data/offre";
+import { prixFaq } from "../data/faq";
+
+const calendar = [
+  {
+    week: "S1",
+    title: "Mise en route",
+    points: [
+      "Visio d'1 h : on crée vos comptes ensemble (GitHub, Storyblok, hébergeur, registrar)",
+      "Accès à l'URL preview : vous suivez l'avancement en temps réel",
+      "Le compteur des 30 jours démarre ici",
+    ],
+  },
+  {
+    week: "S2–S3",
+    title: "Rebranding, design, développement",
+    points: [
+      "Identité : amélioration de l'existant ou création de zéro",
+      "Webdesign sur-mesure, jamais de template",
+      "Création des textes et intégration, CMS, formulaires, automatisations",
+      "3 allers-retours inclus — au-delà, c'est dit d'avance par devis",
+    ],
+  },
+  {
+    week: "S4",
+    title: "Formation et mise en ligne",
+    points: [
+      "Formation 1:1 en visio + guide sur-mesure écrit pour votre site",
+      "Audits performance et SEO, documentation",
+      "Mise en ligne et vérifications finales",
+    ],
+  },
+];
+
+const tco = [
+  { label: "Création du site", wp: "1 500 – 3 000 €", hq: offer.price },
+  { label: "Hébergement / an", wp: "100 – 300 €", hq: "0 €" },
+  { label: "Maintenance + plugins / an", wp: "300 – 600 €", hq: "0 €" },
+  { label: "Total sur 5 ans", wp: "≈ 2 500 – 4 000 €", hq: `${offer.price}, une fois`, total: true },
+];
+
+const guarantees = [
+  { title: "Zéro frais récurrents", text: "Hébergement et maintenance inclus, sans limite de durée. Seul le nom de domaine (~15 €/an) reste à votre charge, hors frais Stripe en cas d'e-commerce ou de bouton de paiement." },
+  { title: "Tout est chez vous", text: "Site construit directement sur vos comptes : GitHub, Storyblok, hébergeur. Rien à vous remettre, rien à reprendre." },
+  { title: "30 jours annoncés, 30 jours tenus", text: "Calendrier partagé, URL preview en temps réel. De votre côté : contenus sous 7 jours, retours sous 48 h." },
+  { title: "On sait dire non", text: "Pas d'applis natives, pas de WordPress, pas de template. Une stack, un niveau d'exigence." },
+];
+---
+
+<OfferPage
+  title="Le Complet — site internet complet en 30 jours, 1 990 € | huitquatre"
+  description="Le site complet en 30 jours : rebranding, design sur-mesure, création des textes, CMS Storyblok, hébergement, maintenance et 1 an de support. 1 990 € une fois, ou 4 × 497,50 € sans frais."
+  eyebrow="Le Complet"
+  heading="Salade, Tomates, Oignons"
+  accent="en 30 jours."
+  subtitle="Rebranding, design sur-mesure, textes, e-commerce et accompagnement : tout est inclus, sans frais récurrents."
+  price={offer.price}
+  once="une fois."
+  marqueeItems={["Zéro frais récurrents", "Sans abonnement", "Tout compris", "Hébergement et maintenance inclus"]}
+  faqItems={prixFaq}
+  faqEyebrow="Tarifs"
+  faqTitleA="Questions"
+  faqTitleB="prix."
+  faqSectionId="faq-prix"
+  finalCta={{
+    marqueeItems: [
+      "Rebranding inclus",
+      "Design sur-mesure",
+      "Tout inclus, même l'e-commerce",
+      "Support humain 1 an",
+    ],
+    lineA: "Le site qui",
+    lineB: "vous ressemble.",
+    priceHtml:
+      "Le Complet : 1 990 € une fois, ou 4 × 497,50 € sans frais. Rebranding, design, textes, hébergement et support 1 an inclus.",
+    ctaHref: "#projet",
+    ctaLabel: "Démarrer mon projet",
+    note: "Réponse sous 24 h ouvrées. Sans engagement.",
+  }}
+>
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Tout est inclus</h2>
+    <ul class="opage__grid">
+      {offer.included.map((item) => (
+        <li class="opage__item">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" />
+            <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div><strong>{item.title}</strong><span set:html={item.desc}></span></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Design et technique, en équilibre</h2>
+    <p class="opage__lead">
+      Chaque projet cherche le bon équilibre entre le design et la technique.
+      Plus le site demande de technique — e-commerce, multilingue, logique métier —,
+      moins il reste de place pour le design sur-mesure : on arbitre ensemble, selon
+      ce qui compte vraiment pour vous.
+    </p>
+    <p class="opage__commitments">
+      Tout est inclus, sans supplément : e-commerce, multilingue, réservation, fonctionnalité métier.
+      Les frais Stripe restent à votre charge uniquement si vous choisissez un e-commerce ou un bouton
+      de paiement (1,5 % + 0,25 € par transaction).
+    </p>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Vos 30 jours, semaine par semaine</h2>
+    <ol class="opage__calendar">
+      {calendar.map((s) => (
+        <li class="opage__step">
+          <span class="opage__week">{s.week}</span>
+          <div>
+            <strong>{s.title}</strong>
+            <ul>
+              {s.points.map((p) => (<li>{p}</li>))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="opage__commitments">
+      De votre côté, deux engagements écrits au devis : contenus attendus au maximum 7 jours
+      après la mise en route, retours sur le design attendus au maximum 48 h après leur
+      présentation par huitquatre.
+    </p>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Le vrai prix, sur 5 ans</h2>
+    <div class="opage__table-wrap">
+      <table class="opage__table">
+        <thead>
+          <tr><th></th><th>WordPress</th><th>huitquatre</th></tr>
+        </thead>
+        <tbody>
+          {tco.map((row) => (
+            <tr class:list={[{ "opage__total": row.total }]}>
+              <th scope="row">{row.label}</th>
+              <td>{row.wp}</td>
+              <td class="opage__hq">{row.hq}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="opage__commitments">
+      L'agence est basée à Piolenc, à 25 km d'Avignon. Vous cherchez une agence web à Avignon ?{" "}
+      <a href="/agence-web-avignon">La page locale est ici</a>.
+    </p>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Garanties</h2>
+    <div class="opage__grid">
+      {guarantees.map((g) => (
+        <article class="opage__item">
+          <div><strong>{g.title}</strong><span>{g.text}</span></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="opage__cross" data-reveal>
+    <strong>Vous avez déjà les contenus et besoin d'un site tout de suite ?</strong>
+    <a href="/jour-j">Découvrir Le Jour J →</a>
+  </div>
+
+  <section class="opage__block" id="projet" data-reveal>
+    <h2 class="opage__heading">Démarrer mon projet</h2>
+    <p class="opage__lead">
+      Vous êtes prêt à passer à l'action ? Utilisez le formulaire ci-dessous pour nous en dire plus
+      sur votre projet. Nous vous recontacterons très vite.
+    </p>
+    <CompletChat />
+  </section>
+</OfferPage>
+
+<style>
+  .opage__lead {
+    font-size: var(--text-lg);
+    color: var(--color-neutral);
+    max-width: 800px;
+  }
+</style>

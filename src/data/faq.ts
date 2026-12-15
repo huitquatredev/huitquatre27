@@ -5,7 +5,7 @@ export interface FaqItem {
   a: string;
 }
 
-// Source unique : homepage (teaser), page /faq (tout), page /offre (prix)
+// Source unique : homepage (teaser), page /faq (tout), page /complet (prix)
 export const generalFaq: FaqItem[] = [
   {
     q: "Le site m'appartient-il vraiment ?",
@@ -13,7 +13,7 @@ export const generalFaq: FaqItem[] = [
   },
   {
     q: "Y a-t-il des frais récurrents ?",
-    a: "Non. <strong>1 990 € en une fois</strong>, ou 4 × 497,50 € sans frais. Hébergement et maintenance inclus, <strong>sans limite de durée</strong>. Deux limites à connaître, sans langue de bois : la bande passante de l'hébergeur est de <strong>100 Go/mois</strong> — de l'ordre du <strong>million de visites mensuelles</strong> pour un site de cette légèreté — et Storyblok inclut <strong>20 000 contenus</strong>. Si votre succès dépasse ça, tout scale facilement — prévenez-nous, on sera ravis de vous aider à basculer. Seul le nom de domaine reste à votre charge.",
+    a: "Non, aucun abonnement dans les deux formats. <strong>Le Jour J — 690 € en une fois</strong> : le site tourne sur vos comptes, avec les plans gratuits, donc zéro frais récurrent. <strong>Le Complet — 1 990 € en une fois</strong>, ou 4 × 497,50 € sans frais : hébergement et maintenance inclus, <strong>sans limite de durée</strong>, et 1 an de support humain. Dans les deux cas, seul le nom de domaine reste à votre charge (~15 €/an). Si vous ajoutez un e-commerce ou un bouton de paiement au Complet, seuls les frais Stripe s'ajoutent (1,5 % + 0,25 € par transaction). La bande passante (~100 Go/mois) et les 20 000 contenus Storyblok couvrent largement un site vitrine ; au-delà, on fait évoluer l'architecture ensemble.",
   },
   {
     q: "Puis-je modifier mon site moi-même ?",
@@ -21,7 +21,7 @@ export const generalFaq: FaqItem[] = [
   },
   {
     q: "En combien de temps mon site est-il en ligne ?",
-    a: "<strong>30 jours</strong> dès la mise en route : comptes créés ensemble, 3 semaines de design et développement avec <strong>3 allers-retours</strong>, puis formation, audits et lancement.",
+    a: "<strong>Le Jour J : une journée.</strong> On ouvre les comptes à 9 h, le site est en ligne à 18 h. <strong>Le Complet : 30 jours</strong> dès la mise en route — comptes créés ensemble, 3 semaines de design et développement avec <strong>3 allers-retours</strong>, puis formation, audits et lancement.",
   },
   {
     q: "Et si je veux changer de prestataire ?",
@@ -44,7 +44,7 @@ export const generalFaq: FaqItem[] = [
 export const prixFaq: FaqItem[] = [
   {
     q: "Pourquoi un prix fixe et pas un devis ?",
-    a: "Parce que la prestation est cadrée : rebranding, design, 30 jours, formation. Le <strong>prix fixe</strong> supprime la négociation et les mauvaises surprises, des deux côtés. Au-delà du cadre, les <strong>options</strong> et le <strong>sur-mesure</strong> prennent le relais. Le <a href=\"/devis-site-internet\">détail du devis</a> est chiffré ligne par ligne.",
+    a: "Parce que la prestation est cadrée : rebranding, design, 30 jours, formation. Le <strong>prix fixe</strong> supprime la négociation et les mauvaises surprises, des deux côtés. Au-delà du cadre, le <strong>sur-mesure</strong> prend le relais. Le <a href=\"/devis-site-internet\">détail du devis</a> est chiffré ligne par ligne.",
   },
   {
     q: "Puis-je payer en plusieurs fois ?",
@@ -52,14 +52,33 @@ export const prixFaq: FaqItem[] = [
   },
   {
     q: "Y a-t-il vraiment zéro frais récurrents ?",
-    a: "Oui pour tout ce qui nous concerne : <strong>hébergement, maintenance</strong> (il n'y en a pas sur du statique). Restent à votre charge : le <strong>nom de domaine</strong> (~15 €/an) et les limites généreuses de l'offre — bande passante jusqu'à <strong>100 Go/mois</strong> (de l'ordre du million de visites mensuelles pour un site de cette légèreté), <strong>20 000 contenus</strong> Storyblok. Au-delà, on fait évoluer l'architecture ensemble.",
+    a: "Oui pour tout ce qui nous concerne : <strong>hébergement, maintenance</strong> (il n'y en a pas sur du statique). Restent à votre charge : le <strong>nom de domaine</strong> (~15 €/an) et les limites généreuses de l'offre — bande passante jusqu'à <strong>100 Go/mois</strong> (de l'ordre du million de visites mensuelles pour un site de cette légèreté), <strong>20 000 contenus</strong> Storyblok. Si vous ajoutez un e-commerce ou un bouton de paiement, seuls les frais Stripe s'ajoutent (1,5 % + 0,25 € par transaction). Au-delà, on fait évoluer l'architecture ensemble.",
   },
   {
     q: "Et si mon projet ne rentre pas dans l'offre ?",
-    a: "Les <strong>options</strong> couvrent l'essentiel (e-commerce, multilingue, réservation). Pour le reste — fonctionnalité métier spécifique, cas tordu — écrivez-nous : <strong>devis sur-mesure</strong>, même exigence.",
+    a: "L'offre couvre déjà l'essentiel : e-commerce, multilingue, réservation et fonctionnalité métier compris. Pour un cas vraiment spécifique, écrivez-nous : <strong>devis sur-mesure</strong>, même exigence.",
   },
   {
     q: "Que se passe-t-il après la mise en ligne ?",
     a: "<strong>Support humain pendant 1 an</strong>, par email ou téléphone. Et le quotidien (textes, photos, pages) se fait <strong>sans nous</strong>, grâce au CMS et à votre formation.",
+  },
+];
+
+export const jourJFaq: FaqItem[] = [
+  {
+    q: "Mon site fait 1 500 pages, c'est possible ?",
+    a: "Je peux faire ce qui rentre dans une journée. Si c'est 1 500 fois la même page (un modèle, des fiches, des annonces), oui, si les contenus sont structurés. Si les 1 500 pages sont toutes différentes, ça ne passera pas — mais je peux en faire une partie, et vous finirez l'intégration vous-même dans le CMS.",
+  },
+  {
+    q: "Je n'ai aucun contenu, vous pouvez l'écrire ?",
+    a: "Non, pas dans ce format. On part de faux texte (lorem ipsum) : la structure et le design sont en place, et vous remplacez les textes dans le CMS. La rédaction fait partie du <a href=\"/complet\">Complet</a>.",
+  },
+  {
+    q: "Et si je veux des modifications après la journée ?",
+    a: "Vous les faites vous-même dans le CMS, c'est prévu pour. Si vous préférez être accompagné, l'assistance est à <strong>90 € / 30 min</strong>, sans abonnement ni reconduction.",
+  },
+  {
+    q: "Pourquoi 690 € et pas 1 990 € ?",
+    a: "Parce que ce n'est pas le même produit. Le Jour J, c'est un atelier d'un jour : pas de rebranding, pas de support, pas de projet sur 30 jours. <a href=\"/complet\">Le Complet</a>, c'est le site qui vous ressemble, avec l'accompagnement et la tranquillité en plus.",
   },
 ];

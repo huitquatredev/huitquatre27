@@ -2,7 +2,7 @@ import type { APIRoute } from "astro"
 import { realisations } from "../data/realisations"
 
 // Pages noindex et page 404 : hors sitemap.
-const excluded = new Set(["/design", "/404"])
+const excluded = new Set(["/design", "/404", "/jour-j/merci"])
 
 const staticPaths = Object.keys(import.meta.glob("./**/*.astro"))
   .map((file) => file.replace(/^\.\//, "/").replace(/(\/index)?\.astro$/, ""))

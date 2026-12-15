@@ -1,0 +1,315 @@
+---
+import OfferPage from "../components/Offer/OfferPage.astro";
+import Booking from "../components/Offer/Booking.astro";
+import { jourJ } from "../data/offre";
+import { jourJFaq } from "../data/faq";
+
+const included = [
+  {
+    title: "Comptes créés ensemble",
+    desc: "Première visio : GitHub, Cloudflare, Resend, Storyblok, registrar. On récupère les contenus et les accès.",
+  },
+  {
+    title: "Toutes vos pages",
+    desc: "Un site de 50 pages avec les contenus prêts, oui ; 1 500 pages générées depuis un même modèle, oui si les contenus sont structurés. La limite, c'est la journée, pas un quota.",
+  },
+  {
+    title: "Design huitquatre",
+    desc: "Pas un template générique, pas de rebranding non plus : le design de la maison, adapté à vos contenus.",
+  },
+  {
+    title: "CMS Storyblok",
+    desc: "Vous modifiez textes, photos et pages sans coder.",
+  },
+  {
+    title: "Guide et prise en main",
+    desc: "Explication du CMS et prise en main, avec un guide en ligne accessible depuis le site. Le temps passé ensemble s'adapte à vos questions.",
+  },
+  {
+    title: "Responsive, performance, SEO de base",
+    desc: "Title, meta, sitemap, OG image, favicon, chargement rapide.",
+  },
+  {
+    title: "Formulaire de contact",
+    desc: "Branché sur Resend et testé.",
+  },
+  {
+    title: "Analytics RGPD",
+    desc: "Cloudflare Analytics, sans cookie ni bannière : aucune donnée personnelle, aucun consentement à demander. Conforme au RGPD.",
+  },
+  {
+    title: "Migration",
+    desc: "Reprise du contenu, conservation des URLs clés et redirections 301 des pages principales.",
+  },
+];
+
+const excluded = [
+  { item: "Rebranding, logo, charte", reason: "C'est le cœur du <a href=\"/complet\">Complet</a>." },
+  { item: "Copywriting long, photos", reason: "Vous fournissez les contenus ; sinon, on travaille à partir de faux texte (lorem ipsum) que vous pourrez modifier par la suite." },
+  { item: "Relecture éditoriale de gros volumes", reason: "Vous éditez dans le CMS, sans huitquatre." },
+  { item: "Assistance et modifications après livraison", reason: "Option payante, sans abonnement." },
+  { item: "Pages qui ne rentrent pas dans la journée", reason: "La limite, c'est le temps, pas un quota." },
+  { item: "E-commerce, réservation, multilingue", reason: "Cela ne rentre pas dans une journée de travail. Voir l'offre du <a href=\"/complet\">Complet</a> pour cela." },
+  { item: "Animations lourdes, 3D, scroll storytelling", reason: "Cela ne rentre pas dans une journée de travail. Voir l'offre du <a href=\"/complet\">Complet</a> pour cela." },
+];
+
+const steps = [
+  { moment: "9 h", text: "Démarrage : visio de lancement, brief et périmètre validés, création des comptes ensemble." },
+  { moment: "Au fil de la journée", text: "Structure, design, intégration, contenus, CMS, finitions. Le rythme s'adapte au projet." },
+  { moment: "En continu", text: "Retours design/UX, tests ensemble et prise en main. On garde toujours du temps pour échanger." },
+  { moment: "Dès que c'est prêt", text: "Mise en ligne et vérifications finales." },
+  { moment: "J+1 à J+7", text: "Garantie bugs bloquants." },
+];
+
+const conditions = [
+  "Paiement 100 % à la commande. Pas de 4× sur ce format.",
+  "Contenus apportés le jour J à 9 h : logo, textes, photos, accès à l'ancien site si migration. Pour les textes manquants, on part de faux texte (lorem ipsum) que vous modifierez dans le CMS après la journée.",
+  "Un seul décideur disponible de 9 h à 18 h le jour J.",
+  "Périmètre figé à 9 h, dans la limite de ce qui rentre dans la journée. Toute demande hors périmètre = devis, ou bascule sur Le Complet.",
+  "Plusieurs allers-retours possibles dans la journée, sur la structure et le design, selon le projet.",
+  "Aucune assistance incluse après la journée. Option payante uniquement.",
+  "Autorisation de portfolio : le site peut être présenté dans les réalisations huitquatre.",
+  "Si vos contenus ne sont pas encore écrits, pas de panique : on utilise du faux texte (lorem ipsum) et vous modifierez vous-même, en autonomie, lorsque les textes seront là.",
+];
+
+const assistance = [
+  { name: "Assistance ponctuelle", desc: "Sans abonnement, à la demande.", price: "90 € / 30 min" },
+];
+---
+
+<OfferPage
+  title="Le Jour J — votre site en ligne en une journée, 690 € | huitquatre"
+  description="Un atelier d'une journée : comptes créés à 9 h, site en ligne à 18 h. 690 € une fois, CMS Storyblok inclus, sur vos comptes, sans abonnement."
+  eyebrow="Le Jour J"
+  heading="Votre site"
+  accent="avant 18 h."
+  subtitle="Un atelier d'une journée : vous apportez les contenus, on apporte la méthode, le design, le code et le CMS."
+  price={jourJ.price}
+  once="une journée."
+  marqueeItems={["Zéro abonnement", "Sur vos comptes", "Toutes vos pages", "Plusieurs allers-retours"]}
+  showCta={false}
+  faqItems={jourJFaq}
+  faqEyebrow="Le Jour J"
+  faqTitleA="Questions"
+  faqTitleB="pratiques."
+  faqSectionId="faq-jour-j"
+>
+  <Booking price={jourJ.price} />
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Une journée ensemble</h2>
+    <p class="opage__lead">
+      Pas de dossier à rendre une semaine avant, pas de cycle d'allers-retours :
+      on fait le site ensemble, le jour J, et il est en ligne le soir.
+    </p>
+    <ol class="jpage__principles">
+      <li>
+        <strong>Une date bloquée</strong>
+        <span>Vous réservez un créneau dans mon planning. Ce jour-là est consacré à votre site, et à rien d'autre.</span>
+      </li>
+      <li>
+        <strong>On démarre ensemble</strong>
+        <span>Dès 9 h, ou plus tard selon vos disponibilités, on s'appelle. On crée les comptes et on pose le projet.</span>
+      </li>
+      <li>
+        <strong>Vous restez disponible</strong>
+        <span>Toute la journée, pour mes questions et vos décisions. Un seul décideur suffit.</span>
+      </li>
+      <li>
+        <strong>Vous apportez les contenus</strong>
+        <span>Photos, textes, structure des pages : le maximum à 9 h. Pour les textes manquants, on part de faux texte (lorem ipsum) que vous modifierez ensuite.</span>
+      </li>
+      <li>
+        <strong>Le site prend forme</strong>
+        <span>À la fin de l'après-midi, il est prêt à être pris en main.</span>
+      </li>
+      <li>
+        <strong>Un guide écrit pour vous</strong>
+        <span>Un guide d'administration, accessible en ligne, écrit pour votre site.</span>
+      </li>
+      <li>
+        <strong>Je vous forme</strong>
+        <span>Je prends le temps qu'il reste pour vous montrer comment administrer votre site.</span>
+      </li>
+      <li>
+        <strong>Vos retours ont leur place</strong>
+        <span>On garde un moment dans la journée pour les intégrer avant la mise en ligne.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Ce qui est inclus</h2>
+    <ul class="opage__grid">
+      {included.map((i) => (
+        <li class="opage__item">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" />
+            <path d="M6 10l3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div><strong>{i.title}</strong><span>{i.desc}</span></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Ce qui n'est pas inclus</h2>
+    <div class="opage__table-wrap">
+      <table class="opage__table">
+        <thead>
+          <tr><th>Exclu</th><th>Pourquoi</th></tr>
+        </thead>
+        <tbody>
+          {excluded.map((e) => (
+            <tr><th scope="row">{e.item}</th><td set:html={e.reason}></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Le déroulé de la journée</h2>
+    <p class="jpage__lead">
+      Un seul repère fixe : le démarrage. Ensuite, on avance au rythme du projet,
+      en gardant toujours du temps pour les échanges.
+    </p>
+    <div class="opage__table-wrap">
+      <table class="opage__table">
+        <thead>
+          <tr><th>Moment</th><th>Étape</th></tr>
+        </thead>
+        <tbody>
+          {steps.map((s) => (
+            <tr><th scope="row">{s.moment}</th><td>{s.text}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="opage__commitments">
+      Tout se passe sur le site : réservation, paiement, checklist des contenus et explications.
+      Aucun rendez-vous ni email de préparation avant le jour J.
+    </p>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Les conditions, non négociables</h2>
+    <ol class="jpage__conditions">
+      {conditions.map((c) => (<li>{c}</li>))}
+    </ol>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">Le prix</h2>
+    <div class="opage__table-wrap">
+      <table class="opage__table">
+        <thead>
+          <tr><th>Prestation</th><th>Prix</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Jour J — création ou migration</th>
+            <td class="opage__hq">{jourJ.price}</td>
+          </tr>
+          {assistance.map((a) => (
+            <tr>
+              <th scope="row">{a.name}<br /><span>{a.desc}</span></th>
+              <td class="opage__hq">{a.price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="opage__commitments">
+      Pas de supplément migration : le prix est le même, parce que le travail est le même.
+      Le Jour J paie la vitesse : une date bloquée, un périmètre figé, une livraison le jour même.
+    </p>
+  </section>
+
+  <section class="opage__block" data-reveal>
+    <h2 class="opage__heading">La signature huitquatre</h2>
+    <p class="opage__lead">
+      Zéro abonnement, zéro frais de maintenance, zéro frais d'hébergement. Le site est construit
+      directement sur vos comptes : GitHub, Cloudflare, Resend, Storyblok. Les plans gratuits
+      suffisent pour un site vitrine. Seul le nom de domaine (~15 €/an) reste à votre charge.
+    </p>
+  </section>
+
+  <div class="opage__cross" data-reveal>
+    <strong>Vous voulez le rebranding, les textes, le SEO et un an de support ?</strong>
+    <a href="/complet">Découvrir Le Complet →</a>
+  </div>
+</OfferPage>
+
+<style>
+  .jpage__conditions {
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-width: 800px;
+    color: var(--color-neutral);
+  }
+  .jpage__conditions li::marker {
+    color: var(--color-accent-ink);
+    font-weight: 700;
+  }
+  .opage__lead {
+    font-size: var(--text-lg);
+    color: var(--color-neutral);
+    max-width: 800px;
+  }
+  .jpage__lead {
+    font-size: var(--text-lg);
+    color: var(--color-neutral);
+    max-width: 800px;
+    margin-bottom: var(--space-md);
+  }
+  .jpage__principles {
+    list-style: none;
+    counter-reset: principle;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  .jpage__principles li {
+    counter-increment: principle;
+    position: relative;
+    padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 2.5em);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .jpage__principles li::before {
+    content: "0" counter(principle);
+    position: absolute;
+    left: var(--space-md);
+    top: var(--space-md);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent-ink);
+  }
+  .jpage__principles strong {
+    display: block;
+    font-size: var(--text-base);
+    color: var(--color-primary);
+    margin-bottom: 2px;
+  }
+  .jpage__principles span {
+    font-size: var(--text-sm);
+    color: var(--color-neutral);
+  }
+  .opage__table th span {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-neutral);
+  }
+  @media (max-width: 768px) {
+    .jpage__principles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,15 +1,27 @@
 ---
 import { offer } from "../../data/offre";
 
-const marqueeItems = ["Zéro frais récurrents", "Sans abonnement", "Tout compris", "Hébergement et maintenance inclus"];
+interface Props {
+  price?: string;
+  once?: string;
+  items?: string[];
+  eyebrow?: string;
+}
+
+const {
+  price = offer.price,
+  once = "une fois.",
+  items = ["Zéro frais récurrents", "Sans abonnement", "Tout compris", "Hébergement et maintenance inclus"],
+  eyebrow = "Le vrai prix d'un bon site",
+} = Astro.props;
 ---
 
 <div class="price-band" data-reveal>
   <div class="price-band__inner">
-    <p class="price-band__eyebrow">Le vrai prix d'un bon site</p>
+    <p class="price-band__eyebrow">{eyebrow}</p>
     <p class="price-band__price">
-      <span class="price-band__amount">{offer.price}</span>
-      <span class="price-band__once">une fois.</span>
+      <span class="price-band__amount">{price}</span>
+      <span class="price-band__once">{once}</span>
     </p>
   </div>
   <div class="price-band__marquee" aria-hidden="true">
@@ -17,7 +29,7 @@ const marqueeItems = ["Zéro frais récurrents", "Sans abonnement", "Tout compri
       {[0, 1].map(() => (
         <span class="price-band__chunk">
           {[0, 1, 2].map(() =>
-            marqueeItems.map((item) => (
+            items.map((item) => (
               <span class="price-band__item">{item}<span class="price-band__star">✦</span></span>
             ))
           )}
