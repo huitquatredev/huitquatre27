@@ -71,6 +71,7 @@ import { tiers } from "../../data/offre"
       notre stack, et on les fait bien. Le site, son code et ses contenus vous
       appartiennent.
     </p>
+    <a class="offer__local" href="/agence-web-avignon">Agence web à Avignon et dans le Vaucluse →</a>
   </div>
 </section>
 
@@ -200,6 +201,16 @@ import { tiers } from "../../data/offre"
     max-width: 600px;
     margin: 0 auto;
   }
+  .offer__local {
+    display: inline-block;
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .offer__local:hover { color: var(--color-argile); }
 
   [data-reveal] {
     opacity: 0;

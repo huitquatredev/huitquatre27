@@ -66,6 +66,10 @@ export const prixFaq: FaqItem[] = [
 
 export const jourJFaq: FaqItem[] = [
   {
+    q: "Peut-on vraiment avoir un site en ligne en une journée ?",
+    a: "Oui. C'est le principe du Jour J : créer un site vitrine rapidement, sans dossier à préparer des semaines à l'avance. On ouvre les comptes à 9 h, on construit le site dans la journée et il est en ligne avant 18 h. Vous apportez les contenus (textes, photos, logo) et un seul décideur reste disponible. Si les contenus ne sont pas prêts, on part de faux texte que vous remplacez dans le CMS — ou on reporte la date sans frais.",
+  },
+  {
     q: "Mon site fait 1 500 pages, c'est possible ?",
     a: "Je peux faire ce qui rentre dans une journée. Si c'est 1 500 fois la même page (un modèle, des fiches, des annonces), oui, si les contenus sont structurés. Si les 1 500 pages sont toutes différentes, ça ne passera pas — mais je peux en faire une partie, et vous finirez l'intégration vous-même dans le CMS.",
   },
